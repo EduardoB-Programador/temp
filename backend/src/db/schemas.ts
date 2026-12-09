@@ -12,7 +12,7 @@ export const livrosTable = pgTable("livros", {
     classificacao: integer().notNull(),
     nacionalidade: varchar(),
     preco: real().notNull(),
-    fisico: boolean().notNull(),
+    fisico: varchar().notNull(),
     estoque: integer().notNull().default(0),
     total_vendido: integer().notNull().default(0)
 })
@@ -55,7 +55,7 @@ export const pagamentosTable = pgTable("pagamentos", {
 export const pagamentoLivrosTable = pgTable("pagamento_livros", {
     id: bigserial({ mode: "bigint" }).primaryKey(),
     pagamento_id: integer().notNull().references(() => pagamentosTable.id),
-    livro_id: char({ length: 13 }).notNull().references(() => livrosTable.isbn)
+    livro_isbn: char({ length: 13 }).notNull().references(() => livrosTable.isbn)
 })
 
 /*
