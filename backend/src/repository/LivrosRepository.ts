@@ -1,4 +1,4 @@
-import { eq, like, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import DrizzleConnection from "../db/connection";
 import { livrosTable } from "../db/schemas";
 import DatabaseRuntimeError from "../errors/DatabaseRuntimeError";
@@ -45,7 +45,9 @@ export default class LivrosRepository {
 
     public static async selectByParam(parametro: string, valor: string) {
         try {
+            //Possívelmente um vulnerabilidade de SQL injection
             return await this.db.execute(sql`SELECT * FROM livros WHERE ${parametro} LIKE '%${valor}%' ORDER BY ${parametro};`)
+            //LIKE '%cabo%'
         } catch (e: unknown) {
             throw new DatabaseRuntimeError("Não foi possível selecionar nenhum livro.", 500, e)
         }
@@ -91,6 +93,7 @@ export default class LivrosRepository {
                     total_vendido: livro.total_vendido
                 })
                 .where(eq(livrosTable.isbn, livro.isbn))
+                //SELECT * FROM livros WHERE nome LIKE '%Senhor'
         } catch (e: unknown) {
             throw new DatabaseRuntimeError("Não foi possível atualizar um livro.", 500, e)
         }
