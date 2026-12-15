@@ -1,4 +1,4 @@
-import { bigserial, boolean, char, date, integer, pgTable, real, serial, timestamp, varchar } from "drizzle-orm/pg-core"
+import { bigserial, char, date, integer, pgTable, real, serial, timestamp, varchar } from "drizzle-orm/pg-core"
 
 export const livrosTable = pgTable("livros", {
     isbn: char({ length: 13 }).primaryKey(),
@@ -47,6 +47,7 @@ export const carrinhosTable = pgTable("carrinho", {
 
 export const pagamentosTable = pgTable("pagamentos", {
     id: serial().primaryKey(),
+    usuario_id: integer().notNull().references(() => usuariosTable.id),
     status_aprovacao: varchar().notNull(),
     valor_total: real().notNull(),
     data_emissao: timestamp().notNull().defaultNow()

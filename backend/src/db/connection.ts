@@ -4,7 +4,7 @@ import DrizzleConnectionError from "../errors/DrizzleConnectionError";
 
 export default class DrizzleConnection {
     private static connection: DrizzleConnection | null = null
-    private db: NodePgDatabase<Record<string, never>> & {$client: Pool}
+    private db: NodePgDatabase<Record<string, never>> & { $client: Pool }
 
     private constructor() {
         if (!process.env.DB_URL)

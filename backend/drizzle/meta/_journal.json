@@ -8,6 +8,20 @@
       "when": 1796760097611,
       "tag": "0000_marvelous_black_cat",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797269461117,
+      "tag": "0001_demonic_wasp",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797270644865,
+      "tag": "0002_late_romulus",
+      "breakpoints": true
     }
   ]
 }
